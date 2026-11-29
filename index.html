@@ -125,10 +125,10 @@ input.t,select.t{width:100%;min-height:52px;border-radius:14px;border:2px solid 
 .a4{width:794px;padding:0 0 40px;background:#fff;color:#1b2033;transform-origin:0 0;position:absolute;top:0;left:0;font:15px/1.5 system-ui,-apple-system,sans-serif}
 .a4 .hd{background:#2f5bea;color:#fff;padding:14px 40px 12px;display:flex;justify-content:space-between;align-items:flex-end}.a4 .hd b{font:800 24px ui-rounded,sans-serif;display:block}.a4 .hd span{font-size:14px;opacity:.9}
 .a4 .bd{padding:12px 40px 0}
-.a4 .tb{display:grid;grid-template-columns:72px minmax(0,1fr) 186px;border-top:2px solid #2f5bea}
+.a4 .tb{display:grid;grid-template-columns:72px minmax(0,1fr);border-top:2px solid #2f5bea}
 .a4 .tb>div{padding:6px 8px;border-bottom:1px solid #dde4f3}.a4 .th{font-weight:800;font-size:13px;color:#2f5bea;background:#f3f6ff}
 .a4 .dy b{display:block;font-size:16px}.a4 .dy span{font-size:12px;color:#7a839c;display:block}
-.a4 .wr{font:15px/1.45 ui-rounded,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.a4 .wr u{text-decoration:underline #e0464b 2px;text-underline-offset:3px}.a4 sup{color:#e0464b;font-weight:800;font-size:11px;margin-left:1px}
+.a4 .wr{font:15px/1.45 ui-rounded,system-ui,sans-serif;overflow-wrap:anywhere}.a4 .pr{display:grid;grid-template-columns:18px 1fr;column-gap:4px;margin:0 0 7px}.a4 .pr .k{font-weight:800;color:#178a57}.a4 .pr .kx{color:#98a2bd}.a4 .pr .o{color:#7a839c}.a4 .pr .o u{text-decoration:underline #e0464b 1.5px;text-underline-offset:3px}.a4 .pr b{font-weight:800}.a4 .ky{font-size:13px;color:#5b6580;border-top:1px dashed #dde4f3;padding-top:5px;margin-top:2px}.a4 .wr u{text-decoration:underline #e0464b 2px;text-underline-offset:3px}.a4 sup{color:#e0464b;font-weight:800;font-size:11px;margin-left:1px}
 .a4 .cr{font-size:12.5px;line-height:1.4}.a4 .cr div{overflow-wrap:anywhere}.a4 .cr .n{color:#7a839c;font-weight:800}.a4 .cr .w{color:#e0464b;text-decoration:line-through}.a4 .cr .r{color:#178a57;font-weight:800}
 .a4 h4{font:800 16px ui-rounded,sans-serif;color:#2f5bea;margin:14px 0 6px;border-bottom:1.5px solid #dde4f3;padding-bottom:3px}
 .a4 .bt2 p{margin:0 0 4px;font:italic 14px/1.45 Georgia,serif}.a4 .bt2 b{font-style:normal;font-family:system-ui,sans-serif}.a4 .bt2 u{text-decoration:underline wavy #e08a24 1.5px;text-underline-offset:4px}
@@ -871,6 +871,23 @@ function locateMarks(text,issues){
  rg.sort((a,b)=>a.s-b.s);const num={};rg.forEach((r,k)=>{num[r.i]=k+1});let k=rg.length;issues.forEach((x,i)=>{if(num[i]==null)num[i]=++k});
  return {rg,num};
 }
+function sentPairs(orig,corr){
+ const tk=t=>{const o=[],re=/\S+/g;let m;while((m=re.exec(t)))o.push(m[0]);return o},nz=w=>w.toLowerCase().replace(/[^a-z0-9']/g,'');
+ const O=tk(orig),C=tk(corr||'');if(!C.length)return [{o:O.map(w=>({w,x:0})),c:null}];
+ const n=O.length,m=C.length,T=Array.from({length:n+1},()=>new Int16Array(m+1));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=nz(O[i])&&nz(O[i])===nz(C[j])?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+ const mo=new Array(n).fill(-1),mc=new Array(m).fill(-1);let i=0,j=0;while(i<n&&j<m){if(nz(O[i])&&nz(O[i])===nz(C[j])){mo[i]=j;mc[j]=i;i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}
+ const sid=[];let k=0;C.forEach((w,q)=>{sid[q]=k;if(/[.!?]["')]*$/.test(w))k++});const S=sid[m-1]+1;
+ const P=Array.from({length:S},()=>({o:[],c:[]}));const df=(a,b)=>a.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'')!==b.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
+ C.forEach((w,q)=>P[sid[q]].c.push({w,x:mc[q]<0||df(O[mc[q]],w)}));
+ let cur=0;O.forEach((w,q)=>{if(mo[q]>=0)cur=sid[mo[q]];else{let z=q+1;while(z<n&&mo[z]<0)z++;if(!P[cur].o.length&&z<n)cur=Math.min(cur,sid[mo[z]])}P[cur].o.push({w,x:mo[q]<0||df(w,C[mo[q]])})});
+ return P.filter(p=>p.o.length||p.c.length).map(p=>({o:p.o,c:p.c,same:p.o.length===p.c.length&&p.o.every((t,q)=>t.w===p.c[q].w)}));
+}
+function keyLine(all){
+ const sp=[],seen=new Set();let cap=0,pun=0,gr=0;all.forEach(o=>{if(o.type==='capital')cap++;else if(o.type==='punctuation')pun++;else if(o.type==='spelling'&&o.w&&o.r){const k=o.w.toLowerCase();if(!seen.has(k)){seen.add(k);sp.push(o.w.replace(/[.,!?]+$/,'')+' → '+o.r.replace(/[.,!?]+$/,''))}}else gr++});
+ const c=[cap&&cap+' capital letter'+(cap>1?'s':''),pun&&pun+' punctuation',gr&&gr+' grammar'].filter(Boolean).join(' · ');
+ return {sp,c};
+}
 function weekBook(kid,mon){
  const days=weekInfo(kid,mon).filter((w,i)=>i<5||w.e);let words=0,fixes=0,n=0;const cnt={},dl=[];days.forEach(w=>{dl.push({d:w.d,e:w.e});if(w.ep)dl.push({d:w.d,e:w.ep})});
  const rows=dl.map(w=>{const i=dIdx(w.d),e=w.e;if(!e)return {d:w.d,i,none:true};n++;words+=e.words||wc(e.text||'');
@@ -880,23 +897,30 @@ function weekBook(kid,mon){
    const one=g.items.length===1,ts=[...new Set(g.items.map(o=>o.type))];
    fx.push(one?{n:k,w:g.items[0].w,r:g.items[0].r,t:g.items[0].type}:{n:k,w:text.slice(g.s,g.e),r:g.items.map(o=>o.r).filter(Boolean).join(' '),t:ts.length===1?ts[0]:'grammar'})});segs.push({t:text.slice(c)});
   D.un.forEach(o=>fx.push({n:++k,w:o.w,r:o.r,t:o.type}));
+  const pairs=f&&f.corrected?sentPairs(text,f.corrected):null,keys=keyLine(D.all);
   const b=(f&&f.better)||(e.fb&&e.fb.better)||'',ups=cleanUps({ups:(f&&f.better?f.ups:(e.fb&&e.fb.ups))||[],better:b,star:null},text).ups;
-  fx.forEach(o=>{cnt[o.t]=(cnt[o.t]||0)+1});fixes+=fx.length;
-  return {d:w.d,i,segs,fx,checked:!!f,makeup:!!e.makeup,better:b,ups,pic:picPair(e.pic)?e.pic:null}});
+  D.all.forEach(o=>{cnt[o.type]=(cnt[o.type]||0)+1});fixes+=D.all.length;
+  return {d:w.d,i,segs,fx,pairs,keys,text,checked:!!f,makeup:!!e.makeup,better:b,ups,pic:picPair(e.pic)?e.pic:null}});
  const end=addDays(mon,6),newW=(cards[kid.id]||[]).filter(c=>c.first>=ymd(mon)&&c.first<=ymd(end)).map(c=>c.w);
  const last=days.length?days[days.length-1].d:addDays(mon,4);
  n=new Set(rows.filter(r=>!r.none).map(r=>r.i)).size;
  return {mon,rows,n,words,fixes,cnt,newW,range:fmt(mon)+' – '+fmt(last)+', '+last.getFullYear(),plan:Math.max(5,days.length)};
 }
 function fixNote(f){return f.t==='capital'?' (capital)':f.t==='punctuation'?' (punctuation)':!f.w?' (add)':!f.r?' (delete)':''}
+function pairsH(r){
+ if(!r.pairs)return `<div class="pr"><span class="o">${esc(r.text)}</span></div>`;
+ const tw=a=>a.map(t=>t.x?`<b>${esc(t.w)}</b>`:esc(t.w)).join(' '),ow=a=>a.map(t=>t.x?`<u>${esc(t.w)}</u>`:esc(t.w)).join(' ');
+ const ok=r.pairs.every(p=>p.same);
+ return r.pairs.map(p=>p.same?`<div class="pr"><span class="k">✓</span><span>${esc(p.c.map(t=>t.w).join(' '))}</span></div>`:`<div class="pr"><span class="k kx">✗</span><span class="o">${ow(p.o)}</span><span class="k">✓</span><span>${tw(p.c)}</span></div>`).join('')
+  +(ok?'<div class="ky" style="color:#178a57"><b>No mistakes!</b></div>':`<div class="ky">${r.keys.sp.length?`<b>Spelling:</b> ${esc(r.keys.sp.join(', '))}<br>`:''}${r.keys.c?`<b>Also fixed:</b> ${esc(r.keys.c)}`:''}</div>`);
+}
 function a4HTML(kid,B){
  const TC=weeks[weekKey(kid,B.mon)]||null,box=t=>`<p class="sug"><span>${esc(t)}</span></p>`,tBox=TC?box(TC.title):st.tcBusy?'<p class="sug" style="color:#98a2bd">Writing a title… 正在想標題…</p>':'',hasB=B.rows.some(r=>r.better);
  const segH=sg=>sg.map(x=>x.sup?`<sup>${esc(x.sup)}</sup>`:x.u?`<u>${esc(x.t)}</u>`:esc(x.t)).join('');
  return `<div class="hd"><div><b>My Weekly Journal</b><span>${esc(B.range)}</span></div><div style="text-align:right"><b style="font-size:20px">${esc(kid.name)}</b><span>${LEVELS[kid.level].name} · ${B.n}/5 days · ${B.words} words · ${B.fixes} fix${B.fixes===1?'':'es'}</span></div></div>
- <div class="bd">${hasB?'':tBox}<div class="tb"><div class="th">Day</div><div class="th">What I wrote</div><div class="th">Corrections</div>
+ <div class="bd">${hasB?'':tBox}<div class="tb"><div class="th">Day</div><div class="th">What I wrote → corrected</div>
  ${B.rows.map(r=>`<div class="dy"><b>${DAYS[r.i]}</b><span>${r.d.getMonth()+1}/${r.d.getDate()}</span>${r.pic?'<span>picture</span>':''}${r.i>4?'<span>bonus</span>':''}${r.makeup&&!r.pic?'<span>make-up</span>':''}</div>
-  <div class="wr">${r.pic?`<div class="th2">${r.pic.pick!=='R'?`<div>${r.pic.pick==='LR'?'<b>1</b>':''}${PAIRS[r.pic.set].a}</div>`:''}${r.pic.pick!=='L'?`<div>${r.pic.pick==='LR'?'<b>2</b>':''}${PAIRS[r.pic.set].b}</div>`:''}</div>`:''}${r.none?'<span style="color:#98a2bd">(no entry)</span>':segH(r.segs)}</div>
-  <div class="cr">${r.none?'':r.fx.length?r.fx.map(f=>`<div><span class="n">${f.n}.</span> ${f.w?`<span class="w">${esc(f.w)}</span>`:''}${f.w&&f.r?' → ':''}<span class="r">${f.w?'':'+ '}${esc(f.r)}</span><span class="n" style="font-weight:600">${fixNote(f)}</span></div>`).join(''):r.checked?'<div style="color:#178a57;font-weight:800">✓ No mistakes</div>':'<div style="color:#98a2bd">–</div>'}</div>`).join('')}</div>
+  <div class="wr">${r.pic?`<div class="th2">${r.pic.pick!=='R'?`<div>${r.pic.pick==='LR'?'<b>1</b>':''}${PAIRS[r.pic.set].a}</div>`:''}${r.pic.pick!=='L'?`<div>${r.pic.pick==='LR'?'<b>2</b>':''}${PAIRS[r.pic.set].b}</div>`:''}</div>`:''}${r.none?'<span style="color:#98a2bd">(no entry)</span>':pairsH(r)}</div>`).join('')}</div>
  ${hasB?`<h4>A better way — my week</h4>${tBox}<div class="bt2">${B.rows.filter(r=>r.better).map(r=>`<p><b>${DAYL[r.i]}:</b> ${betterHTML(r.better,r.ups,false).replace(/<span class="wav">/g,'<u>').replace(/<\/span>/g,'</u>')}</p>`).join('')}</div>`:''}
  ${TC?box(TC.closing):''}
  ${B.newW.length?`<div class="sm"><b>New words:</b> ${esc(B.newW.join(', '))}</div>`:''}
@@ -1370,27 +1394,37 @@ async function pdf(){
    doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(clean(kid.name),PW-M,10,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9.5);
    doc.text(LEVELS[kid.level].name+'  |  '+B.n+'/5 days  |  '+B.words+' words  |  '+B.fixes+' fix'+(B.fixes===1?'':'es'),PW-M,15.5,{align:'right'});return 23}
   doc.setFontSize(10.5);doc.text('My Weekly Journal  -  '+clean(kid.name)+'  -  '+clean(B.range),M,8);return 17};
- const C0=M,C1=M+15,CE=PW-M,C2=CE-48,PAD=1.6;
- const thead=yy=>{doc.setFillColor(243,246,255);doc.rect(C0,yy,CE-C0,7,'F');doc.setDrawColor(...BLUE);doc.setLineWidth(.6);doc.line(C0,yy,CE,yy);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...BLUE);doc.text('Day',C0+PAD,yy+4.8);doc.text('What I wrote',C1+PAD,yy+4.8);doc.text('Corrections',C2+PAD,yy+4.8);return yy+7};
+ const C0=M,C1=M+15,CE=PW-M,C2=CE,PAD=1.6;
+ const thead=yy=>{doc.setFillColor(243,246,255);doc.rect(C0,yy,CE-C0,7,'F');doc.setDrawColor(...BLUE);doc.setLineWidth(.6);doc.line(C0,yy,CE,yy);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...BLUE);doc.text('Day',C0+PAD,yy+4.8);doc.text('What I wrote  ->  corrected',C1+PAD,yy+4.8);return yy+7};
+ const mark=(ok,x,yy)=>{doc.setLineWidth(.45);if(ok){doc.setDrawColor(...GRN);doc.line(x,yy+2.3,x+1.1,yy+3.4);doc.line(x+1.1,yy+3.4,x+3,yy+1)}else{doc.setDrawColor(170,176,196);doc.line(x+.3,yy+1.2,x+2.5,yy+3.4);doc.line(x+2.5,yy+1.2,x+.3,yy+3.4)}};
+ const LG=[122,131,156];
+ const blocks=r=>{if(r.none)return [{sg:[{t:'(no entry)',c:[152,162,189]}],m:null}];if(!r.pairs)return [{sg:[{t:r.text}],m:null}];const out=[];
+  r.pairs.forEach(p=>{if(p.same){out.push({sg:[{t:p.c.map(t=>t.w).join(' ')}],m:1,gap:1.2});return}
+   out.push({sg:p.o.flatMap((t,q)=>[...(q?[{t:' ',c:LG}]:[]),{t:t.w,c:LG,u:t.x?RED:null}]),m:0});
+   out.push({sg:p.c.flatMap((t,q)=>[...(q?[{t:' '}]:[]),{t:t.w,b:t.x?1:0}]),m:1,gap:1.2})});
+  if(r.pairs.every(p=>p.same))out.push({sg:[{t:'No mistakes!',c:GRN,b:1}],m:null});
+  else{const k=[];if(r.keys.sp.length)k.push({t:'Spelling: ',b:1,c:GREY},{t:r.keys.sp.join(', ').replace(/→/g,'->'),c:GREY});if(r.keys.c)k.push({t:(k.length?'\n':'')+'Also fixed: ',b:1,c:GREY},{t:r.keys.c,c:GREY});if(k.length)out.push({sg:k,m:null,top:1})}
+  return out};
+ const BW=()=>C2-C1-2*PAD-4.5;
+ const bH=bl=>bl.reduce((h,b)=>h+rich(b.sg,0,0,BW(),b.top?8.8:10.3,1.36,false)+(b.gap||.3)+(b.top?1.5:0),0);
  let y=header(true);
  const TC=weeks[weekKey(kid,mon)]||null;
  const aiLine=t=>{const sg=[{t,i:1,ds:[138,147,171]}],h=rich(sg,M,0,PW-2*M,10,1.38,false);if(y+h>BOT){doc.addPage();y=header(false)}rich(sg,M,y,PW-2*M,10,1.38,true);y+=h+.8};
  const bet=B.rows.filter(r=>r.better);
  if(TC&&!bet.length){aiLine(TC.title);y+=1}
  y=thead(y);
- const corrSegs=r=>r.none?[]:r.fx.length?r.fx.flatMap((f,k)=>[{t:(k?'\n':'')+f.n+'. ',c:GREY,b:1},...(f.w?[{t:f.w,c:RED,strike:1}]:[]),...(f.w&&f.r?[{t:' -> ',c:GREY}]:[]),{t:(f.w?'':'+ ')+f.r,c:GRN,b:1},{t:fixNote(f),c:GREY}]):r.checked?[{t:'No mistakes!',c:GRN,b:1}]:[{t:'-',c:GREY}];
  for(const r of B.rows){
-  const ws=r.none?[{t:'(no entry)',c:[152,162,189]}]:r.segs.map(g=>g.sup?{sup:g.sup}:{t:g.t,u:g.u?RED:null});
-  const TW=34,THh=TW*110/160,thH=r.pic?THh+2.5:0;
-  const h1=thH+rich(ws,C1+PAD,0,C2-C1-2*PAD,10.5,1.38,false),h2=rich(corrSegs(r),C2+PAD,0,CE-C2-2*PAD,8.3,1.35,false);
-  const rh=Math.max(h1,h2,(r.i>4||r.makeup)?13:9.5)+2*PAD;
-  if(y+rh>BOT){doc.addPage();y=header(false);y=thead(y)}
+  const bl=blocks(r),TW=34,THh=TW*110/160,thH=r.pic?THh+2.5:0;
+  const rh=Math.max(thH+bH(bl),(r.i>4||r.makeup)?13:9.5)+2*PAD;
+  if(y+Math.min(rh,60)>BOT){doc.addPage();y=header(false);y=thead(y)}
   doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(DAYS[r.i],C0+PAD,y+PAD+4);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...GREY);
   doc.text((r.d.getMonth()+1)+'/'+r.d.getDate(),C0+PAD,y+PAD+8.5);let ly=12.5;if(r.pic){doc.text('picture',C0+PAD,y+PAD+ly);ly+=4}if(r.i>4)doc.text('bonus',C0+PAD,y+PAD+ly);else if(r.makeup&&!r.pic)doc.text('make-up',C0+PAD,y+PAD+ly);
   if(r.pic){let tx=C1+PAD;const put=(k,lab)=>{const d=TH[r.pic.set+k];if(d){doc.addImage(d,'PNG',tx,y+PAD,TW,THh);doc.setDrawColor(150,150,150);doc.setLineWidth(.25);doc.rect(tx,y+PAD,TW,THh);if(lab){doc.setFillColor(255,255,255);doc.circle(tx+3,y+PAD+3,2.2,'FD');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(27,32,51);doc.text(lab,tx+3,y+PAD+4.1,{align:'center'})}}tx+=TW+3};
    if(r.pic.pick!=='R')put('a',r.pic.pick==='LR'?'1':'');if(r.pic.pick!=='L')put('b',r.pic.pick==='LR'?'2':'')}
-  rich(ws,C1+PAD,y+PAD+thH,C2-C1-2*PAD,10.5,1.38,true);rich(corrSegs(r),C2+PAD,y+PAD,CE-C2-2*PAD,8.3,1.35,true);
-  doc.setDrawColor(221,228,243);doc.setLineWidth(.3);doc.line(C0,y+rh,CE,y+rh);doc.line(C1,y,C1,y+rh);doc.line(C2,y,C2,y+rh);y+=rh}
+  let yy=y+PAD+thH,y0=y;for(const b of bl){const sz=b.top?8.8:10.3,h=rich(b.sg,0,0,BW(),sz,1.36,false)+(b.top?1.5:0);
+   if(yy+h>BOT-1){doc.setDrawColor(221,228,243);doc.setLineWidth(.3);doc.line(C1,y0,C1,BOT);doc.addPage();y=header(false);y=thead(y);y0=y;yy=y+PAD;doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...GREY);doc.text(DAYS[r.i]+' (cont.)',C0+PAD,yy+3)}
+   if(b.top){doc.setDrawColor(221,228,243);doc.setLineWidth(.2);doc.line(C1+PAD,yy+.5,C2-PAD,yy+.5);yy+=1.5}if(b.m!=null)mark(b.m,C1+PAD,yy);yy+=rich(b.sg,C1+PAD+4.5,yy,BW(),sz,1.36,true)+(b.gap||.3)}
+  const ye=Math.max(yy+PAD,y0+((r.i>4||r.makeup)?13:9.5)+2*PAD);doc.setDrawColor(221,228,243);doc.setLineWidth(.3);doc.line(C0,ye,CE,ye);doc.line(C1,y0,C1,ye);y=ye}
  const sec=t=>{if(y+14>BOT){doc.addPage();y=header(false)}y+=4;doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(...BLUE);doc.text(t,M,y+4);y+=5.5;doc.setDrawColor(221,228,243);doc.setLineWidth(.4);doc.line(M,y,PW-M,y);y+=2.5};
  if(bet.length){sec('A better way - my week');if(TC){y+=.5;aiLine(TC.title);y+=.6}
   for(const r of bet){const t=r.better,lt=t.toLowerCase(),rg=[];(r.ups||[]).forEach(u=>{const p=lt.indexOf(u.p.toLowerCase());if(p>=0&&!rg.some(q=>p<q.e&&p+u.p.length>q.s))rg.push({s:p,e:p+u.p.length})});rg.sort((a,b)=>a.s-b.s);
