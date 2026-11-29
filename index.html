@@ -875,8 +875,11 @@ function weekBook(kid,mon){
  const days=weekInfo(kid,mon).filter((w,i)=>i<5||w.e);let words=0,fixes=0,n=0;const cnt={},dl=[];days.forEach(w=>{dl.push({d:w.d,e:w.e});if(w.ep)dl.push({d:w.d,e:w.ep})});
  const rows=dl.map(w=>{const i=dIdx(w.d),e=w.e;if(!e)return {d:w.d,i,none:true};n++;words+=e.words||wc(e.text||'');
   const f=e.firstFb||e.fb||null,text=e.original||e.text||'',iss=(f&&f.issues)||[];
-  const D=diffMarks(text,iss);const segs=[];let c=0;D.loc.forEach(r=>{if(r.s<c)return;if(r.s>c)segs.push({t:text.slice(c,r.s)});if(r.e>r.s)segs.push({t:text.slice(r.s,r.e),u:1});segs.push({sup:String(r.n)});c=r.e});segs.push({t:text.slice(c)});
-  const fx=D.all.map(o=>({n:o.n,w:o.w,r:o.r,t:o.type}));
+  const D=diffMarks(text,iss),G=[];D.loc.forEach(r=>{const g=G[G.length-1];if(g&&r.s>=g.e&&r.e>r.s&&g.e>g.s&&/^[\s,.!?;:]*$/.test(text.slice(g.e,r.s))){g.e=r.e;g.items.push(r)}else G.push({s:r.s,e:r.e,items:[r]})});
+  const segs=[];let c=0,k=0;const fx=[];G.forEach(g=>{if(g.s<c)return;k++;if(g.s>c)segs.push({t:text.slice(c,g.s)});if(g.e>g.s)segs.push({t:text.slice(g.s,g.e),u:1});segs.push({sup:String(k)});c=g.e;
+   const one=g.items.length===1,ts=[...new Set(g.items.map(o=>o.type))];
+   fx.push(one?{n:k,w:g.items[0].w,r:g.items[0].r,t:g.items[0].type}:{n:k,w:text.slice(g.s,g.e),r:g.items.map(o=>o.r).filter(Boolean).join(' '),t:ts.length===1?ts[0]:'grammar'})});segs.push({t:text.slice(c)});
+  D.un.forEach(o=>fx.push({n:++k,w:o.w,r:o.r,t:o.type}));
   const b=(f&&f.better)||(e.fb&&e.fb.better)||'',ups=cleanUps({ups:(f&&f.better?f.ups:(e.fb&&e.fb.ups))||[],better:b,star:null},text).ups;
   fx.forEach(o=>{cnt[o.t]=(cnt[o.t]||0)+1});fixes+=fx.length;
   return {d:w.d,i,segs,fx,checked:!!f,makeup:!!e.makeup,better:b,ups,pic:picPair(e.pic)?e.pic:null}});
