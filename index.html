@@ -123,6 +123,7 @@ input.t,select.t{width:100%;min-height:52px;border-radius:14px;border:2px solid 
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:16px 28px;justify-content:center;-webkit-user-select:none;user-select:none}.pad button{width:72px;height:72px;border-radius:50%;background:var(--card);border:1px solid var(--line);font:400 28px system-ui,-apple-system,sans-serif;color:var(--ink)}.pad button:active{background:var(--line)}.pad button[data-v=del]{border:none;background:none;font-size:24px;color:var(--mut)}
 .a4wrap{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 8px 24px rgba(20,30,70,.14);background:#fff}
 .a4{width:794px;padding:0 0 40px;background:#fff;color:#1b2033;transform-origin:0 0;position:absolute;top:0;left:0;font:15px/1.5 system-ui,-apple-system,sans-serif}
+.updB{min-height:40px;padding:0 18px;border-radius:12px;border:1.5px solid #2f5bea;color:#2f5bea;background:transparent;font-weight:800;font-size:15px}.updB:disabled{opacity:.6}
 .a4 .hd{background:#2f5bea;color:#fff;padding:14px 40px 12px;display:flex;justify-content:space-between;align-items:flex-end}.a4 .hd b{font:800 24px ui-rounded,sans-serif;display:block}.a4 .hd span{font-size:14px;opacity:.9}
 .a4 .bd{padding:12px 40px 0}
 .a4 .tb{display:grid;grid-template-columns:72px minmax(0,1fr);border-top:2px solid #2f5bea}
@@ -555,7 +556,7 @@ function vWho(){
  <div class="cWelcome"><div><h2>Choose a name</h2><p>選擇你的日記</p></div><div class="cDate"><b>${d.getDate()}</b><span>${d.toLocaleString('en',{month:'short'}).toUpperCase()}</span></div></div>
  ${settings.kids.map((k,i)=>`<button class="cKid" data-a="kid" data-v="${esc(k.id)}"><div class="cAvatar ${i%2?'pink':''}">${esc((k.name||'?')[0].toUpperCase())}</div><div><b>${esc(k.name)}</b><small>${LEVELS[k.level].name} · 開始今天的日記</small></div><span class="cChev">›</span></button>`).join('')}
  ${settings.kids.length?`<div class="cReport"><b>My Weekly Journal 我的週記</b><p>選擇孩子，瀏覽整週的日記與更好的寫法。</p><div class="cReportKids">${settings.kids.map(k=>`<button data-a="kidweek" data-v="${esc(k.id)}">${esc(k.name)}</button>`).join('')}</div></div>`:''}
- ${note?`<p class="mut">${esc(note)}</p>`:''}<button class="cParent ghost" data-a="parent">Parent 家長專區 ›</button>
+ ${note?`<p class="mut">${esc(note)}</p>`:''}<button class="cParent ghost" data-a="parent">Parent 家長專區 ›</button><p style="text-align:center;font-size:11px;color:var(--mut);margin:6px 0 0">v11-30b</p>
  </main>`;
 }
 const DAYZ=['週一','週二','週三','週四','週五','週六','週日'];
@@ -950,7 +951,7 @@ function vWeek(){
  <div class="wkbar"><button class="ib" style="background:var(--card);color:var(--ink)" data-a="wk" data-v="-1" aria-label="Previous week">${BACK}</button><b style="flex:1;text-align:center">${esc(B.range)}</b><button class="ib" style="background:var(--card);color:var(--ink);transform:scaleX(-1)" data-a="wk" data-v="1" ${st.wk>=0?'disabled':''} aria-label="Next week">${BACK}</button></div>
  <div class="a4wrap" id="a4w"><div class="a4" id="a4">${a4HTML(kid,B)}</div></div>
  <p class="zh" style="text-align:center">This is exactly what prints on A4. Pinch to zoom. 這就是印出來的樣子，可以用兩指放大。</p>
- ${readOnly?'<p class="zh" style="text-align:center;color:var(--mut)">View only · 只能看，不會下載 📖</p>':`<div class="mini2">${B.n?`<button data-a="redoWeek" ${st.redo?'disabled':''}><b>${st.redo?'Updating… '+st.redo:'↻ Redo better way'}</b><span>${st.redo?'更新中':'重新產生更好的寫法'}</span></button>`:''}<button data-a="export" class="${(backupAge()===null||backupAge()>7)&&Object.keys(entries).length?'due':''}"><b>⤓ Back up</b><span>備份${backupAge()===null?' · 還沒備份過':backupAge()>7?' · '+backupAge()+'天未備份':' · '+(backupAge()===0?'今天已備份':backupAge()+'天前')}</span></button></div>`}</main>
+ ${readOnly?`<div style="text-align:center;margin:14px 0 6px">${B.n?`<button class="updB" data-a="updWeek" ${st.redo?'disabled':''}>${st.redo?'Updating… 更新中 '+st.redo:st.updArm?'Tap again 再按一次確認':'↻ Update 更新週記'}</button>`:''}</div>`:`<div class="mini2">${B.n?`<button data-a="redoWeek" ${st.redo?'disabled':''}><b>${st.redo?'Updating… '+st.redo:'↻ Redo better way'}</b><span>${st.redo?'更新中':'重新產生更好的寫法'}</span></button>`:''}<button data-a="export" class="${(backupAge()===null||backupAge()>7)&&Object.keys(entries).length?'due':''}"><b>⤓ Back up</b><span>備份${backupAge()===null?' · 還沒備份過':backupAge()>7?' · '+backupAge()+'天未備份':' · '+(backupAge()===0?'今天已備份':backupAge()+'天前')}</span></button></div>`}</main>
  ${readOnly?'':`<div class="dock"><div class="in"><button class="btn pri" data-a="pdf">Download PDF 下載</button></div></div>`}`;
 }
 function fitA4(){const w=$('#a4w'),a=$('#a4');if(!w||!a)return;const k=w.clientWidth/794;a.style.transform=`scale(${k})`;w.style.height=Math.ceil(a.offsetHeight*k)+'px'}
@@ -1435,7 +1436,7 @@ async function pdf(){
  const line=sg=>{const h=rich(sg,M,0,PW-2*M,10,1.4,false);if(y+h>BOT){doc.addPage();y=header(false)}rich(sg,M,y,PW-2*M,10,1.4,true);y+=h};
  if(B.newW.length)line([{t:'New words: ',b:1},{t:B.newW.join(', ')}]);
  if(y+20>BOT){doc.addPage();y=header(false)}y+=2;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...INK);doc.text("Teacher's comment:",M,y+4);doc.setDrawColor(201,209,230);doc.setLineWidth(.3);doc.line(M,y+11,PW-M,y+11);doc.line(M,y+18,PW-M,y+18);
- saveBlob(doc.output('blob'),'Journal_'+clean(kid.name).replace(/[^A-Za-z0-9]+/g,'_')+'_'+ymd(mon)+'.pdf');
+ saveBlob(doc.output('blob'),'Journal_'+clean(kid.name).replace(/[^A-Za-z0-9]+/g,'_')+'_'+ymd(mon)+'_'+new Date().toTimeString().slice(0,5).replace(':','')+'.pdf');
 }
 
 /* ---------- events ---------- */
@@ -1521,6 +1522,7 @@ async function act(a,v){
  case 'sayStar':{const f=st.view==='pastOne'&&!st.rv?(entries[st.pastId]||{}).fb:st.fb;if(f&&f.star)say(f.star.en);break}
  case 'regen':regen();break;
  case 'redoWeek':redoWeek();break;
+ case 'updWeek':if(st.redo)break;if(st.updArm&&Date.now()-st.updArm<4000){st.updArm=0;redoWeek()}else{st.updArm=Date.now();render();setTimeout(()=>{if(st.updArm&&Date.now()-st.updArm>=3900){st.updArm=0;render()}},4000)}break;
  case 'bver':{const e=entries[st.pastId];const f=e&&e.fb;if(!f||!f.versions)break;const vi=Math.max(0,Math.min(f.versions.length-1,(f.vi??f.versions.length-1)+(+v)));await useVersion(e,f.versions,vi);render();break}
  case 'selday':st.sel=v;render();break;
  case 'lookback':st.view='past';render();break;
