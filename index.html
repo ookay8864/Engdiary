@@ -947,7 +947,7 @@ function openWrite(date,po){
  const kid=kidBy(st.kid),base=eid(kid.id,date);let id=base;
  if(po){const m=entries[base];if(m&&!picPair(m.pic))id=base+'_p'}else if(!entries[base]&&entries[base+'_p'])id=base+'_p';
  const e=entries[id];
- Object.assign(st,{view:'write',caret:null,bot:null,guideOpen:false,eidW:id,date,draft:e?e.text:(po?'':openerFor(date)),fb:e&&e.fb?{...e.fb,text:e.text}:null,pic:e?e.pic||null:(po||null),typeMs:0,last:0});
+ Object.assign(st,{view:'write',caret:null,bot:null,guideOpen:false,eidW:id,date,draft:e?e.text:(po?'':openerFor(date)),fb:e&&e.fb?{...e.fb,text:e.fb.src??e.text}:null,pic:e?e.pic||null:(po||null),typeMs:0,last:0});
  render();
 }
 function insert(t){
@@ -1077,10 +1077,12 @@ function norm(r,text){
  const iss2=withSplits(text,issues);
  return {issues:iss2,sentences,...cleanUps(keepFixes(normBetter(r),iss2),text),corrected:corr,praise:s(r&&r.praise)||'Nice work!',praiseZh:s(r&&r.praiseZh),next:s(r&&r.next),nextZh:s(r&&r.nextZh),text};
 }
+function sameWork(a,b){const w=x=>(x||'').toLowerCase().match(/[a-z']+/g)||[];const A=w(a),B=w(b);if(!A.length||!B.length)return false;if(B.length>A.length*2||A.length>B.length*2)return false;const S=new Set(A);return B.filter(x=>S.has(x)).length/B.length>=0.6}
 function entryFrom(text,fb){
- const kid=kidBy(st.kid),id=curId(),old=entries[id]||{},voc=dailyWords(kid,st.date);
+ const kid=kidBy(st.kid),id=curId(),old0=entries[id]||{},voc=dailyWords(kid,st.date);
+ const fresh=old0.original&&!sameWork(old0.original,text),old=fresh?{...old0,original:null,firstFb:null,fb:null,reviewed:false}:(!fb&&old0.text!==text?{...old0,fb:null,reviewed:false}:old0);
  const ms=(old.typeMs||0)+st.typeMs;st.typeMs=0;const n=wc(text);
- const fbS=fb?{issues:fb.issues,sentences:fb.sentences||[],corrected:fb.corrected,better:fb.better,ups:fb.ups||[],star:fb.star||null,praise:fb.praise,praiseZh:fb.praiseZh,next:fb.next,nextZh:fb.nextZh}:old.fb||null;
+ const fbS=fb?{src:text,issues:fb.issues,sentences:fb.sentences||[],corrected:fb.corrected,better:fb.better,ups:fb.ups||[],star:fb.star||null,praise:fb.praise,praiseZh:fb.praiseZh,next:fb.next,nextZh:fb.nextZh}:old.fb||null;
  return {type:'entry',id,kid:kid.id,date:st.date,week:ymd(monday(parse(st.date))),text,original:old.original||text,firstFb:old.firstFb||fbS,fb:fbS,
   words:n,typeMs:ms,wpm:ms>5000?Math.round(n/(ms/60000)):0,makeup:old.makeup??(ymd(today())!==st.date),topic:picPair(st.pic)?'Picture: '+picPair(st.pic).t:topicFor(kid,st.date)[0],pic:st.pic,
   vocabUsed:voc.filter(w=>used(text,w[0])).map(w=>w[0]),checks:(old.checks||0)+(fb?1:0),reviewed:fb?false:!!old.reviewed,updated:Date.now()};
@@ -1500,7 +1502,7 @@ async function act(a,v){
  case 'tab':st.lvlUp=null;st.view=v;render();break;
  case 'say':say(v);break;
  case 'picWrite':openWrite(ymd(today()),{set:PAIRS.indexOf(pairFor(ymd(today()))),pick:v});break;
- case 'picOpen':{const k=kidBy(st.kid),t=ymd(today()),si=PAIRS.indexOf(pairFor(t)),b=eid(k.id,t),id=[b,b+'_p'].find(i=>entries[i]&&picPair(entries[i].pic)&&entries[i].pic.set===si);if(id){const e=entries[id];Object.assign(st,{view:'write',caret:null,bot:null,guideOpen:false,eidW:id,date:t,draft:e.text,fb:e.fb?{...e.fb,text:e.text}:null,pic:e.pic,typeMs:0,last:0});render()}break}
+ case 'picOpen':{const k=kidBy(st.kid),t=ymd(today()),si=PAIRS.indexOf(pairFor(t)),b=eid(k.id,t),id=[b,b+'_p'].find(i=>entries[i]&&picPair(entries[i].pic)&&entries[i].pic.set===si);if(id){const e=entries[id];Object.assign(st,{view:'write',caret:null,bot:null,guideOpen:false,eidW:id,date:t,draft:e.text,fb:e.fb?{...e.fb,text:e.fb.src??e.text}:null,pic:e.pic,typeMs:0,last:0});render()}break}
  case 'thMenu':if(!st.parent)break;{st.thMenu=!st.thMenu;render();break}
  case 'thLevel':if(!st.parent)break;{const T=themeState(),it=thItem(T.cur);if(it.l<3){T.learned[T.cur]=T.learned[T.cur]||ymd(today());T.cur=it.t+'-'+(it.l+1);T.done={};T.doneOn=''}st.thMenu=false;await saveSettings();render();scrollTo(0,0);break}
  case 'thNew':if(!st.parent)break;{const T=themeState();if(T.doneOn)T.learned[T.cur]=T.doneOn;T.cur=thPick(T,'new');T.done={};T.doneOn='';st.thMenu=false;await saveSettings();render();scrollTo(0,0);break}
