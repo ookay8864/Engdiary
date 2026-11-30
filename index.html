@@ -125,6 +125,7 @@ input.t,select.t{width:100%;min-height:52px;border-radius:14px;border:2px solid 
 .a4{width:794px;padding:0 0 40px;background:#fff;color:#1b2033;transform-origin:0 0;position:absolute;top:0;left:0;font:15px/1.5 system-ui,-apple-system,sans-serif}
 .kSw>span:first-child{display:block;perspective:400px}.flipOut{animation:fo .18s ease-in forwards}.flipIn{animation:fi .22s ease-out}@keyframes fo{to{transform:rotateY(90deg)}}@keyframes fi{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
 .kSw{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.18);border-radius:24px;padding:3px 8px 3px 3px;color:#fff;font-size:12px;margin-left:auto}.wkAct{display:flex;gap:12px;justify-content:center;margin:14px 0 6px}.wkAct .updB{flex:0 1 170px}.kList{display:grid;gap:10px}.kList button{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;font-size:17px;color:var(--ink);text-align:left}.kList button.on{border-color:#2f5bea;background:#eef2ff}
+.zhoff rt,.zhoff .zh:empty{display:none}
 .pKids{display:grid;gap:10px}.pKid{display:flex;align-items:center;gap:12px}.pKid b{font-size:18px}.pH{font-size:15px;margin:16px 0 8px;color:var(--mut)}.pMore summary{cursor:pointer;list-style:none}.pMore summary::-webkit-details-marker{display:none}.pMore summary h2:after{content:' ›';color:var(--mut)}.pMore[open] summary h2:after{content:' ⌄'}
 .updB{min-height:40px;padding:0 18px;border-radius:12px;border:1.5px solid #2f5bea;color:#2f5bea;background:transparent;font-weight:800;font-size:15px}.updB:disabled{opacity:.6}
 .a4 .hd{background:#2f5bea;color:#fff;padding:14px 40px 12px;display:flex;justify-content:space-between;align-items:flex-end}.a4 .hd b{font:800 24px ui-rounded,sans-serif;display:block}.a4 .hd span{font-size:14px;opacity:.9}
@@ -375,6 +376,13 @@ const CJK=/[\u3400-\u9fff]/;
 function zhConv(t){const c=settings.zh==='simp'?T2S:S2T;try{return c&&CJK.test(t)?c(t):t}catch(e){return t}}
 function zhWalk(n){if(!(T2S&&S2T)||!n)return;if(n.nodeType===3){const v=zhConv(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||n.tagName==='TEXTAREA'||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;
  if(n.placeholder&&CJK.test(n.placeholder))n.placeholder=zhConv(n.placeholder);const w=document.createTreeWalker(n,4);let x;const L=[];while(x=w.nextNode())L.push(x);L.forEach(t=>{if(t.parentNode&&t.parentNode.tagName!=='TEXTAREA'){const v=zhConv(t.nodeValue);if(v!==t.nodeValue)t.nodeValue=v}});n.querySelectorAll&&n.querySelectorAll('[placeholder]').forEach(i=>{if(CJK.test(i.placeholder))i.placeholder=zhConv(i.placeholder)})}
+const ZX=/[\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]+/g;
+function zhCut(t){if(!CJK.test(t))return t;let v=t.replace(ZX,' ').replace(/[“”"「」]\s*[“”"「」]/g,' ').replace(/\(\s*\)/g,'').replace(/\s*[·•:：]\s*(?=[·•:：]|$)/g,'').replace(/^\s*[·•]\s*/,'').replace(/[ \t]{2,}/g,' ');return v.trim()?v.replace(/\s+$/,t.match(/\s*$/)[0]?' ':'').replace(/^\s+/,/^\s/.test(t)?' ':''):''}
+function zhOff(){return settings.zhShow===false}
+function zhStrip(n){if(!zhOff()||!n)return;if(n.nodeType===3){const v=zhCut(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||/^(TEXTAREA|SCRIPT|STYLE|INPUT)$/.test(n.tagName))return;
+ const w=document.createTreeWalker(n,4);let x;const L=[];while(x=w.nextNode())L.push(x);L.forEach(t=>{const p=t.parentNode;if(p&&!/^(TEXTAREA|SCRIPT|STYLE)$/.test(p.tagName)&&!p.closest('.keepzh')){const v=zhCut(t.nodeValue);if(v!==t.nodeValue)t.nodeValue=v}});
+ n.querySelectorAll&&n.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{['placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v&&CJK.test(v))e.setAttribute(a,zhCut(v))})})}
+try{new MutationObserver(ms=>{if(!zhOff())return;ms.forEach(m=>{m.addedNodes.forEach(zhStrip);if(m.type==='characterData')zhStrip(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
 try{new MutationObserver(ms=>{if(!T2S)return;ms.forEach(m=>m.addedNodes.forEach(zhWalk))}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 function PY(text){const src=String(text??'');if(!settings.py||!window.pinyinPro||!CJK.test(src))return esc(src);
  let arr;try{arr=pinyinPro.pinyin(T2S?T2S(src):src,{type:'array',nonZh:'removed'})}catch(e){return esc(src)}
@@ -559,7 +567,7 @@ function vWho(){
  <div class="cWelcome"><div><h2>Choose a name</h2><p>選擇你的日記</p></div><div class="cDate"><b>${d.getDate()}</b><span>${d.toLocaleString('en',{month:'short'}).toUpperCase()}</span></div></div>
  ${settings.kids.map((k,i)=>`<button class="cKid" data-a="kid" data-v="${esc(k.id)}"><div class="cAvatar ${i%2?'pink':''}">${esc((k.name||'?')[0].toUpperCase())}</div><div><b>${esc(k.name)}</b><small>${LEVELS[k.level].name} · 開始今天的日記</small></div><span class="cChev">›</span></button>`).join('')}
  ${settings.kids.length?`<div class="cReport"><b>My Weekly Journal 我的週記</b><p>選擇孩子，瀏覽整週的日記與更好的寫法。</p><div class="cReportKids">${settings.kids.map(k=>`<button data-a="kidweek" data-v="${esc(k.id)}">${esc(k.name)}</button>`).join('')}</div></div>`:''}
- ${note?`<p class="mut">${esc(note)}</p>`:''}<button class="cParent ghost" data-a="parent">Parent 家長專區 ›</button><p style="text-align:center;font-size:11px;color:var(--mut);margin:6px 0 0">v11-30e</p>
+ ${note?`<p class="mut">${esc(note)}</p>`:''}<button class="cParent ghost" data-a="parent">Parent 家長專區 ›</button><p style="text-align:center;font-size:11px;color:var(--mut);margin:6px 0 0">v11-30f</p>
  </main>`;
 }
 const DAYZ=['週一','週二','週三','週四','週五','週六','週日'];
@@ -742,7 +750,7 @@ function vPastOne(){
   ${why?`<div class="why" style="background:var(--bg);margin-top:10px"><b><span style="color:var(--red)">${esc(why.wrong)}</span> → <span style="color:var(--ok)">${esc(why.right)}</span></b> <span class="mut">${PY(why.tipZh||why.tip||'')}</span></div>`:''}
   ${fb&&!iss.length?`<div class="praise" style="margin:10px 0 0">${STAR}<div>No mistakes! 這天全對！</div></div>`:''}</div>`;
  const vs=(fb&&fb.versions)||[],vi=fb&&fb.vi!=null?fb.vi:vs.length-1;
- const remake=`<div class="row" style="margin-top:10px;gap:8px">${vs.length>1?`<button class="btn sec" style="flex:1;min-height:46px;font-size:15px;white-space:nowrap;padding:0 8px" data-a="bver" data-v="-1" ${vi<=0?'disabled':''}>‹ 上一個</button>${vi<vs.length-1?`<button class="btn sec" style="flex:1;min-height:46px;font-size:15px;white-space:nowrap;padding:0 8px" data-a="bver" data-v="1">下一個 ›</button>`:''}`:''}<button class="btn ghost" style="flex:1;min-height:46px;font-size:15px;white-space:nowrap;padding:0 8px" data-a="regen" ${st.regen?'disabled':''}>${st.regen?'Making… 產生中':(fb&&fb.ups?(vs.length>1?'重新產生':'Make it again 重新產生'):'Make a better version 產生更好的寫法')}</button></div>${vs.length>1?`<p class="zh" style="text-align:center;margin:6px 0 0">第 ${vi+1} / ${vs.length} 個 · 顯示的這個就是要用的</p>`:''}`;
+ const remake=`<div class="row" style="margin-top:10px;gap:8px">${vs.length>1?`<button class="btn sec" style="flex:1;min-height:46px;font-size:15px;white-space:nowrap;padding:0 8px" data-a="bver" data-v="-1" ${vi<=0?'disabled':''}>‹ Prev 上一個</button>${vi<vs.length-1?`<button class="btn sec" style="flex:1;min-height:46px;font-size:15px;white-space:nowrap;padding:0 8px" data-a="bver" data-v="1">Next 下一個 ›</button>`:''}`:''}<button class="btn ghost" style="flex:1;min-height:46px;font-size:15px;white-space:nowrap;padding:0 8px" data-a="regen" ${st.regen?'disabled':''}>${st.regen?'Making… 產生中':(fb&&fb.ups?(vs.length>1?'重新產生':'Make it again 重新產生'):'Make a better version 產生更好的寫法')}</button></div>${vs.length>1?`<p class="zh" style="text-align:center;margin:6px 0 0">第 ${vi+1} / ${vs.length} 個 · 顯示的這個就是要用的</p>`:''}`;
  const better=`<div class="card"><div class="lab2">A better way 更好的寫法${fb&&fb.ups&&fb.ups.length?' · <span style="font-weight:600">Tap the wavy words 點波浪線</span>':''}</div>${fb&&fb.better?`<div class="better" style="margin-top:8px">${fb.ups?betterHTML(fb.better,fb.ups,true):esc(fb.better)}</div>`:''}${remake}</div>`;
  const star=fb&&fb.star?`<div class="card" style="padding:6px">${starHTML(fb.star)}</div>`:'';
  return top(DAYL[dIdx(d)]+', '+fmt(d),e.topic||'','past')+`<main class="wrap">${mine}${better}${star}</main>
@@ -811,19 +819,21 @@ function vParent(){
  <button class="btn ghost full" style="margin-top:6px" data-a="editkid" data-v="">+ Add a child 新增孩子</button></div>
  ${(()=>{const T=themeState(),it=thItem(T.cur),cur=it.th,all=settings.kids.length&&settings.kids.every(k=>T.done[k.id]),pick=st.themePick==null?it.t:+st.themePick,level=st.themeLevel==null?it.l:+st.themeLevel,picked=thItem(pick+'-'+level);
  return `<div class="card" style="padding:16px"><h2>Weekly theme 本週主題</h2><div class="themeCard" style="margin-top:10px"><div class="themeCurrent"><span class="lab">CURRENT 目前主題</span><b>${esc(picked.th.i)} ${esc(picked.th.e)} ${esc(picked.th.z)}</b><p>目前選用 Level ${level} · ${level===1?'基礎練習':level===2?'中階練習':'進階練習'}</p></div>
- <div class="themeSelect"><label for="themePick">更換主題</label><select id="themePick">${THEMES.map((th,i)=>`<option value="${i}" ${i===pick?'selected':''}>${esc(th.i)} ${esc(th.e)} · ${esc(th.z)}</option>`).join('')}</select></div>
- <div class="themeSelect"><label>選擇等級</label><div class="themeLevels">${[1,2,3].map(l=>`<button class="${l===level?'on':''}" data-a="themeLevel" data-v="${l}" ${l===level?'aria-pressed="true"':''}>${l}</button>`).join('')}</div></div>
+ <div class="themeSelect"><label for="themePick">Theme 更換主題</label><select id="themePick">${THEMES.map((th,i)=>`<option value="${i}" ${i===pick?'selected':''}>${esc(th.i)} ${esc(th.e)} · ${esc(th.z)}</option>`).join('')}</select></div>
+ <div class="themeSelect"><label>Level 選擇等級</label><div class="themeLevels">${[1,2,3].map(l=>`<button class="${l===level?'on':''}" data-a="themeLevel" data-v="${l}" ${l===level?'aria-pressed="true"':''}>${l}</button>`).join('')}</div></div>
  <div class="themeKids">${settings.kids.map(k=>`<div class="${T.done[k.id]?'done':''}">${T.done[k.id]?'✓':'○'} ${esc(k.name)}</div>`).join('')}</div>
  <div class="themeStatus">${all?'Great job! Everyone is done. 大家都完成了。':'When everyone is done, the next theme starts tomorrow. 兩位都完成後，明天自動換主題。'}</div>
- <div class="themeActions"><button class="cancel" data-a="themeCancel">取消</button><button class="save" data-a="themeApply">套用主題</button></div></div></div>`})()}
+ <div class="themeActions"><button class="cancel" data-a="themeCancel">Cancel 取消</button><button class="save" data-a="themeApply">Apply 套用</button></div></div></div>`})()}
  <div class="card"><h2>Writing 寫作設定</h2>
  <h3 class="pH">Daily openers 每日開頭</h3><div class="choice">${Object.entries(OPENERS).map(([k,o])=>`<button data-a="setOpener" data-v="${k}" class="${(settings.opener||'A')===k?'on':''}"><b>${k} · ${o.n}</b><p>${esc(o.d.slice(0,3).join(' … '))}…</p></button>`).join('')}</div>
  <h3 class="pH">Voice 聲音</h3><div class="row"><button class="btn ${(settings.vg||'f')==='f'?'pri':'sec'}" style="flex:1" data-a="setVg" data-v="f">Female 女聲</button><button class="btn ${settings.vg==='m'?'pri':'sec'}" style="flex:1" data-a="setVg" data-v="m">Male 男聲</button></div>
  <div class="row" style="margin-top:10px">${[['slow','Slow 慢'],['normal','Normal 正常'],['fast','Fast 快']].map(([k,l])=>`<button class="btn ${(settings.vr||'normal')===k?'pri':'sec'}" style="flex:1;font-size:15px;padding:0 6px" data-a="setVr" data-v="${k}">${l}</button>`).join('')}</div>
  <button class="btn ghost full" style="margin-top:6px" data-a="testSound">▶ Test 試聽${VOICE?' · '+esc(VOICE.name):''}</button>
- <h3 class="pH">Chinese 中文顯示</h3><div class="row"><button class="btn ${settings.zh==='simp'?'sec':'pri'}" style="flex:1" data-a="setZh" data-v="trad">繁體字</button><button class="btn ${settings.zh==='simp'?'pri':'sec'}" style="flex:1" data-a="setZh" data-v="simp">简体字</button></div>
+ <h3 class="pH">Chinese 中文顯示</h3>
+ <div class="tg" style="margin-top:0"><div><b>Show Chinese 顯示中文</b><div class="zh">Off = English only on every page. 關閉後全部頁面只顯示英文。</div></div><button class="sw ${zhOff()?'':'on'}" data-a="toggleZhShow" aria-label="Show Chinese" aria-pressed="${zhOff()?'false':'true'}"></button></div>
+ ${zhOff()?'':`<div style="margin-top:10px"><div class="row"><button class="btn ${settings.zh==='simp'?'sec':'pri'}" style="flex:1" data-a="setZh" data-v="trad">繁體字</button><button class="btn ${settings.zh==='simp'?'pri':'sec'}" style="flex:1" data-a="setZh" data-v="simp">简体字</button></div>
  <div class="tg"><div><b>Pinyin on key words 重點字加拼音</b><div class="zh">e.g. 今天 with jīn tiān 顯示在字上面</div></div><button class="sw ${settings.py?'on':''}" data-a="togglePy" aria-label="Pinyin" aria-pressed="${settings.py?'true':'false'}"></button></div>
- <p class="zh" style="margin:10px 0 0">Needs internet the first time. 第一次切換需要網路載入。</p></div>
+ <p class="zh" style="margin:10px 0 0">Needs internet the first time. 第一次切換需要網路載入。</p></div>`}</div>
  <details class="card pMore"><summary><h2 style="margin:0">More 進階 <span class="zh" style="font-weight:600">AI 金鑰 · 備份 · 密碼</span></h2></summary>
  <h3 class="pH">AI checking 批改金鑰</h3><p class="zh" style="margin-top:-4px">${settings.apiKey?'DeepSeek key saved ✓ 已儲存金鑰':'Paste your DeepSeek API key. 貼上 DeepSeek API 金鑰。'}</p>
  <input class="t" id="key" type="password" autocomplete="off" placeholder="sk-..." value="${esc(settings.apiKey||'')}"><div class="row" style="margin-top:10px"><button class="btn pri" style="flex:1" data-a="savekey">Save 儲存</button><button class="btn sec" data-a="testkey">Test 測試</button></div>
@@ -963,7 +973,7 @@ function render(){
  if(!ready){$('#app').innerHTML='<div class="load">Loading… 載入中</div>';return}
  if(st.view==='parent'&&!st.parent)st.view='pin';
  const v={pics:vPics,theme:vTheme,cards:vCards,past:vPast,pastOne:vPastOne,who:vWho,home:vHome,write:vWrite,pin:vPin,parent:vParent,edit:vEdit,week:vWeek}[st.view]||vWho;
- $('#app').innerHTML=v();window.scrollTo(0,0);
+ document.body.classList.toggle('zhoff',zhOff());$('#app').innerHTML=v();window.scrollTo(0,0);zhStrip($('#app'));
  if(st.view==='write')updMeter();
  if(st.view==='week'){fitA4();const kid=kidBy(st.kid),mon=addDays(monday(today()),st.wk*7);genTC(kid,mon,weekBook(kid,mon))}
 }
@@ -1546,6 +1556,7 @@ async function act(a,v){
  case 'saySen':if(st.rv){st.rv.playing=false;hl(+v);say(st.rv.ss[+v])}break;
  case 'betterDone':{if(canSpeak)speechSynthesis.cancel();const past=st.view==='pastOne';st.rv=null;closeSheet();if(past){render();break}await markReviewed();saveDraft();break}
  case 'setZh':settings.zh=v;await saveSettings();render();loadZh();break;
+ case 'toggleZhShow':settings.zhShow=zhOff();await saveSettings();render();if(!zhOff())loadZh();break;
  case 'togglePy':settings.py=!settings.py;await saveSettings();render();loadZh();break;
  case 'tab':st.lvlUp=null;st.view=v;render();break;
  case 'say':say(v);break;
