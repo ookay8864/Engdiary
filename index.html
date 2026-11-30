@@ -158,7 +158,7 @@ input.t,select.t{width:100%;min-height:52px;border-radius:14px;border:2px solid 
 .big{min-height:60px;font-size:19px}
 .pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:12px}.pp div{position:relative}.pp svg{width:100%;height:auto;border-radius:12px;display:block;background:#fff}.pp b{position:absolute;top:6px;left:6px;background:#fff;color:var(--blue);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:14px}
 .pw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pw button{background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:6px 12px;font-weight:800}.pw i{font-style:normal;font-weight:600;opacity:.85}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);box-shadow:0 -4px 16px rgba(20,30,70,.08);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;font-weight:800;color:var(--mut);min-height:54px;justify-content:center}.tabs button.on{color:var(--blue)}.tabs svg{width:24px;height:24px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);box-shadow:0 -4px 16px rgba(20,30,70,.08);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;font-weight:800;color:var(--mut);min-height:54px;justify-content:center}.tabs button.on{color:var(--blue)}.tabs svg{width:24px;height:24px}.tabs .te{font-size:13px;line-height:1.1}.tabs .tz{font-size:10.5px;font-weight:700;line-height:1.1;opacity:.85}
 .pics2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pics2 .pc{background:var(--card);border-radius:16px;padding:8px;box-shadow:0 1px 0 var(--line)}.pics2 svg{width:100%;height:auto;border-radius:10px;display:block}.pics2 .lb{font-weight:800;font-size:14px;margin:6px 2px 0}.pics2 .lb span{color:var(--mut);font-weight:600}
 .wlist{display:flex;flex-wrap:wrap;gap:8px}.wlist button{background:var(--card);border-radius:14px;padding:8px 12px;text-align:left;box-shadow:0 1px 0 var(--line)}.wlist b{display:block;font:700 18px ui-rounded,sans-serif}.wlist span{font-size:13px;color:var(--mut)}
 .tl button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 4px;border-top:1px solid var(--line);align-items:baseline}.tl button:first-child{border-top:0}.tl b{font:700 18px/1.4 ui-rounded,sans-serif}.tl span{font-size:14px;color:var(--mut);text-align:right;flex:none;max-width:45%}
@@ -209,7 +209,9 @@ ruby rt{font-size:.55em;color:var(--mut);font-weight:600}
 .themeCurrent{border-bottom:1px solid var(--line);padding-bottom:14px}.themeCurrent .lab{font-size:11px;color:var(--mut);font-weight:800}.themeCurrent b{display:block;font-size:20px;margin-top:4px}.themeCurrent p{margin:4px 0 0;color:var(--mut);font-size:12px}
 .themeSelect{margin-top:14px}.themeSelect label{display:block;font-size:12px;color:var(--mut);font-weight:800;margin:0 0 6px}.themeSelect select{width:100%;height:58px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:15px;font-weight:800}
 .themeLevels{display:flex;border-radius:14px;background:var(--bg);padding:4px;margin-top:10px}.themeLevels button{flex:1;height:40px;border-radius:11px;color:var(--mut);font-weight:800}.themeLevels button.on{background:#26304d;color:#fff}
-.themeKids{display:flex;gap:8px;margin-top:14px}.themeKids div{flex:1;border-radius:13px;background:var(--bg);padding:9px;text-align:center;font-size:12px;font-weight:800;color:var(--mut)}.themeKids div.done{background:var(--okS);color:var(--ok)}.themeKids b,.themeKids span{display:block}.themeKids span{font-size:11px}
+.qbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:0 0 12px}.qbar i{display:block;height:100%;background:var(--ok);transition:width .3s}.qcard{text-align:center}.qhd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;text-align:left}.qpos{text-align:right}.qpos b{display:block;font-size:14px;color:var(--blue);margin-top:4px}.qpos b.re{color:var(--red)}.qdots{display:flex;gap:4px;justify-content:flex-end}.qd{width:18px;height:18px;border-radius:50%;background:var(--line);font-style:normal;font-size:11px;font-weight:900;line-height:18px;text-align:center;color:#fff}.qd.cur{background:#fff;box-shadow:inset 0 0 0 3px var(--blue)}.qd.ok{background:var(--ok)}.qd.no{background:var(--red)}.qq{font-size:24px;font-weight:800;line-height:1.5;margin:12px 0 6px}.qq u{text-decoration:none;border-bottom:3px solid var(--ink);padding:0 4px}.qq u.ok{color:var(--ok);border-color:var(--ok)}.qq u.no{color:var(--red);border-color:var(--red)}.qzh{margin:0 0 10px}.qcard input.t{text-align:center;font-size:22px;margin-top:12px}.qfb{margin-top:12px;font-weight:800;font-size:17px}.qfb.ok{color:var(--ok)}.qfb.no{color:var(--red)}
+.themeKids{display:flex;gap:8px;margin-top:14px}.themeKids div{flex:1;border-radius:13px;background:var(--bg);padding:9px;text-align:center;font-size:12px;font-weight:800;color:var(--mut)}.themeKids button{flex:1;border-radius:13px;padding:9px;text-align:center;font-size:12px;font-weight:800;background:var(--okS);color:var(--ok);border:1.5px solid var(--ok)}.themeKids button small{display:block;font-size:10.5px;font-weight:700;opacity:.8}
+.themeKids div.done{background:var(--okS);color:var(--ok)}.themeKids b,.themeKids span{display:block}.themeKids span{font-size:11px}
 .themeDoneBtn{width:100%;height:auto;min-height:60px;margin-top:12px;flex-direction:column;gap:2px;line-height:1.25}.themeDoneBtn small{font-size:13px;font-weight:700;opacity:.9}.themeDoneBtn.done{background:var(--ok);color:#fff}
 .themeStatus{margin-top:12px;border-radius:14px;background:var(--yelS);padding:10px 12px;color:light-dark(#7f795f,#e8dba5);font-size:12px}
 .themeActions{display:flex;gap:8px;margin-top:12px}.themeActions button{height:48px;border-radius:15px;font-weight:900}.themeActions .cancel{flex:1;background:var(--bg);color:var(--mut)}.themeActions .save{flex:1.4;background:#26304d;color:#fff}
@@ -567,7 +569,7 @@ function vWho(){
  <div class="cWelcome"><div><h2>Choose a name</h2><p>選擇你的日記</p></div><div class="cDate"><b>${d.getDate()}</b><span>${d.toLocaleString('en',{month:'short'}).toUpperCase()}</span></div></div>
  ${settings.kids.map((k,i)=>`<button class="cKid" data-a="kid" data-v="${esc(k.id)}"><div class="cAvatar ${i%2?'pink':''}">${esc((k.name||'?')[0].toUpperCase())}</div><div><b>${esc(k.name)}</b><small>${LEVELS[k.level].name} · 開始今天的日記</small></div><span class="cChev">›</span></button>`).join('')}
  ${settings.kids.length?`<div class="cReport"><b>My Weekly Journal 我的週記</b><p>選擇孩子，瀏覽整週的日記與更好的寫法。</p><div class="cReportKids">${settings.kids.map(k=>`<button data-a="kidweek" data-v="${esc(k.id)}">${esc(k.name)}</button>`).join('')}</div></div>`:''}
- ${note?`<p class="mut">${esc(note)}</p>`:''}<button class="cParent ghost" data-a="parent">Parent 家長專區 ›</button><p style="text-align:center;font-size:11px;color:var(--mut);margin:6px 0 0">v11-30f</p>
+ ${note?`<p class="mut">${esc(note)}</p>`:''}<button class="cParent ghost" data-a="parent">Parent 家長專區 ›</button><p style="text-align:center;font-size:11px;color:var(--mut);margin:6px 0 0">v11-30h</p>
  </main>`;
 }
 const DAYZ=['週一','週二','週三','週四','週五','週六','週日'];
@@ -697,15 +699,15 @@ w3:[['feel terrible','覺得很難受'],['could not taste anything','吃不出�
 s3:[['I felt terrible because I could not taste anything.','我很難受，吃什麼都沒味道。'],['Staying home all day was so boring, and I missed my friends.','整天在家好無聊，我很想念朋友。'],['My friend sent me a card that said Get well soon.','朋友寄給我一張寫著早日康復的卡片。'],['When I went back to school, I had to catch up on my homework.','回到學校後，我要補上功課。'],['From now on, I will wash my hands more often.','從現在起，我會更常洗手。']]}
 ];
 const TI={home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',pics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>',theme:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 7h6"/></svg>'};
-function tabs(a){return `<nav class="tabs">${[['home','寫日記'],['pics','看圖'],['theme','本週主題']].map(([k,l])=>`<button class="${a===k?'on':''}" data-a="tab" data-v="${k}">${TI[k]}${l}</button>`).join('')}</nav>`}
+function tabs(a){return `<nav class="tabs">${[['home','Diary','寫日記'],['pics','Pictures','看圖'],['theme','Theme','本週主題']].map(([k,e,l])=>`<button class="${a===k?'on':''}" data-a="tab" data-v="${k}">${TI[k]}<span class="te">${e}</span><span class="tz">${l}</span></button>`).join('')}</nav>`}
 function vPics(){
  const kid=kidBy(st.kid),t=ymd(today()),p=pairFor(t),si=PAIRS.indexOf(p);
  const mine=[entries[eid(kid.id,t)],entries[eid(kid.id,t)+'_p']].find(e=>e&&picPair(e.pic)&&e.pic.set===si);
  return top('Today’s pictures','今日看圖 · '+p.z,'who')+`<main class="wrap">
  <div class="card"><div class="lab2">Words to use 可以用的字 · tap to hear 點一下聽</div><div class="wlist" style="margin-top:8px">${p.w.map(w=>`<button data-a="say" data-v="${esc(w[0])}"><b>${esc(w[0])}</b><span>${PY(w[1])}</span></button>`).join('')}</div></div>
  <div class="pics2"><div class="pc">${p.a}<div class="lb">1 · Normal <span>普通版</span></div></div><div class="pc">${p.b}<div class="lb">2 · Funny <span>有趣版</span></div></div></div>
- <div class="card" style="margin-top:14px"><div class="lab2" style="margin-bottom:8px">How do you want to write? 你想怎麼寫？</div>
- ${mine?`<button class="btn pri full" data-a="picOpen">Read or edit my story 看看 / 修改</button>`:`<div class="row" style="flex-wrap:nowrap"><button class="btn sec" style="flex:1;padding:0 6px" data-a="picWrite" data-v="L">Picture 1<br><small>寫第 1 張</small></button><button class="btn sec" style="flex:1;padding:0 6px" data-a="picWrite" data-v="R">Picture 2<br><small>寫第 2 張</small></button></div><button class="btn pri full" style="margin-top:10px" data-a="picWrite" data-v="LR">1 + 2 · Tell the whole story 兩張連著寫</button>`}
+ <div class="card" style="margin-top:14px"><div class="lab2" style="margin-bottom:8px">Tell the story of picture 1 and 2. 把兩張圖連起來寫成一個故事。</div>
+ ${mine?`<button class="btn pri full" data-a="picOpen">Read or edit my story 看看 / 修改</button>`:`<button class="btn pri full" data-a="picWrite" data-v="LR">Start writing 開始寫 ›</button>`}
  <p class="zh" style="margin:10px 0 0">Good for weekends, or any day you want to write more. 適合週末寫，平日想多寫也可以。</p></div></main>${tabs('pics')}`;
 }
 function thItem(k){const[t,l]=k.split('-').map(Number),T0=THEMES[t];return l===1?{t,l,th:T0,w:T0.w,s:T0.s}:{t,l,th:T0,w:THEME_UP[t]['w'+l],s:THEME_UP[t]['s'+l]}}
@@ -723,12 +725,38 @@ function thPick(T,mode){
 function themeState(){const T=settings.theme||(settings.theme={i:0,done:{},doneOn:''});const kids=settings.kids;
  if(!T.cur){T.cur=(T.i||0)+'-1';T.learned=T.learned||{}}T.learned=T.learned||{};
  if(T.doneOn&&T.doneOn<ymd(today())&&kids.length&&kids.every(k=>T.done[k.id])){T.learned[T.cur]=T.doneOn;T.cur=thPick(T,'auto');T.done={};T.doneOn='';saveSettings()}return T}
+const QSTOP=new Set('the a an my me i to of on in at and with for is was are were it he she we you they his her our your their this that very so but then too up have has had get got some look looked make made take took give gave come came go went do did put set out off down away much lots many today two ten times time be been can will into from after before when until'.split(' '));
+function qPick(words,keys,orig){const c=words.filter((w,i)=>!(i>0&&/^[A-Z]/.test(orig[i]))&&/^[a-z][a-z']*$/.test(w)&&w.length>=3&&!QSTOP.has(w));if(!c.length)return null;const k=keys&&c.find(w=>keys.some(x=>x.length>=4&&w.slice(0,4)===x.slice(0,4)));return k||c.sort((a,b)=>b.length-a.length)[0]}
+function makeQuiz(it){
+ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const keys=it.w.flatMap(w=>w[0].toLowerCase().match(/[a-z']+/g)||[]).filter(w=>!QSTOP.has(w));
+ const mk=(src,zh,isS)=>{const toks=src.split(' '),low=toks.map(t=>t.toLowerCase().replace(/[^a-z']/g,'')),ans=qPick(low,isS?keys:null,toks);if(!ans)return null;const i=low.indexOf(ans);return {src,zh,ans,pre:toks.slice(0,i).join(' '),post:toks[i].slice(toks[i].toLowerCase().indexOf(ans)+ans.length)+(i<toks.length-1?' '+toks.slice(i+1).join(' '):'')}};
+ const P=sh(it.w).map(w=>mk(w[0],w[1])).filter(Boolean),S=sh(it.s).map(x=>mk(x[0],x[1],1)).filter(Boolean);
+ const q=[...P.slice(0,3),...S.slice(0,3)];while(q.length<6&&(P.length+S.length)>q.length){const r=[...P,...S].find(x=>!q.includes(x));if(!r)break;q.push(r)}
+ q.forEach((x,k)=>x.k=k);return {list:q,i:0,ok:0,total:q.length,res:null,st:q.map(()=>'')};
+}
+function vQuiz(){
+ const Q=st.quiz,T=themeState(),it=thItem(T.cur),th=it.th;if(!Q){st.view='theme';return vTheme()}
+ if(Q.i>=Q.list.length)return top('Quiz 小考',th.i+' '+th.e,'quizBack')+`<main class="wrap"><div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:56px">🎉</div><h2>All correct! 全部答对！</h2><p class="mut">Theme completed. 这个主题完成了。</p><button class="btn pri full" data-a="quizEnd">Done 完成</button></div></main>`;
+ const q=Q.list[Q.i],res=Q.res,re=Q.i>=Q.total;
+ const dots=Q.st.map((v,k)=>`<i class="qd ${k===q.k&&!res?'cur':v}">${v==='ok'?'✓':v==='no'?'✗':''}</i>`).join('');
+ const lab=re?`Retry ${Q.i-Q.total+1} / ${Q.list.length-Q.total} 再考`:`${Q.i+1} / ${Q.total}`;
+ const blank=res?`<u class="qa ${res==='ok'?'ok':'no'}">${esc(res==='ok'?Q.last:q.ans)}</u>`:'<u class="qb">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>';
+ return top('Quiz 小考',th.i+' '+th.e,'quizBack')+`<main class="wrap">
+ <div class="card qcard"><div class="qhd"><div class="lab2">Fill in the blank 填空</div><div class="qpos"><div class="qdots">${dots}</div><b class="${re?'re':''}">${lab}</b></div></div>
+  <div class="qq">${esc(q.pre)} ${blank}${esc(q.post)}</div>
+  <div class="zh qzh">${PY(q.zh)}</div>
+  <button class="btn ghost" style="min-height:40px" data-a="say" data-v="${esc(q.src)}">🔊 Listen 听一听</button>
+  ${res?`<div class="qfb ${res}">${res==='ok'?'✓ Correct! 答对了！':`✗ The answer is <b>${esc(q.ans)}</b>. 正确答案是 ${esc(q.ans)}，等一下再考一次。`}</div><button class="btn pri full" style="margin-top:12px" data-a="quizNext">Next 下一题 ›</button>`
+  :`<input class="t" id="qin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the word 打出这个字" enterkeyhint="done"><button class="btn pri full" style="margin-top:12px" data-a="quizCheck">Check 检查</button>`}
+ </div></main>`;
+}
 function vTheme(){
  const T=themeState(),it=thItem(T.cur),th=it.th,kids=settings.kids,me=kidBy(st.kid),mineDone=!!(me&&T.done[me.id]),all=kids.length>0&&kids.every(k=>T.done[k.id]);
  const otherDone=kids.filter(k=>k.id!==st.kid&&T.done[k.id]).map(k=>esc(k.name));
- const status=all?'Great job! Everyone is done. The next theme starts tomorrow. 大家都完成了，明天一起進入下一個主題！':mineDone?`Nice work! Waiting for ${kids.filter(k=>!T.done[k.id]).map(k=>esc(k.name)).join(' and ')}. 你已完成，等其他人也完成。`:otherDone.length?`${otherDone.join(' and ')} finished this theme. Your turn! ${otherDone.join('、')}已完成，轮到你了！`:'Learn the words, then mark this theme complete. 学会这些单词后，打勾此主题已完成。';
+ const status=all?'Great job! Everyone is done. The next theme starts tomorrow. 大家都完成了，明天一起進入下一個主題！':mineDone?`Nice work! Waiting for ${kids.filter(k=>!T.done[k.id]).map(k=>esc(k.name)).join(' and ')}. 你已完成，等其他人也完成。`:otherDone.length?`${otherDone.join(' and ')} finished this theme. Your turn! ${otherDone.join('、')}已完成，轮到你了！`:'Learn the words and sentences, then pass the quiz. 学会单词和句子，再通过小考。';
  const progress=kids.map(k=>`<div class="${T.done[k.id]?'done':''}"><b>${esc(k.name)}</b><span>${T.done[k.id]?'✓ Done 已完成':'○ Not yet 未完成'}</span></div>`).join('');
- const doneButton=me?`<button class="btn pri full themeDoneBtn ${mineDone?'done':''}" data-a="themeDone" data-v="${esc(me.id)}" aria-pressed="${mineDone}"><span>${mineDone?'✓ Theme completed':'Mark this theme complete'}</span><small>${mineDone?'已完成，再点可取消':'打勾此主题已完成'}</small></button>`:'';
+ const doneButton=me?(mineDone?`<div class="btn pri full themeDoneBtn done" aria-disabled="true"><span>✓ Theme completed</span><small>已完成 · Quiz passed 小考通过</small></div>`:`<button class="btn pri full themeDoneBtn" data-a="quizStart"><span>Take the quiz to finish</span><small>小考 6 题，全对就完成</small></button>`):'';
  return top(th.i+' '+th.e,'本週主題 · '+th.z+' · Level '+it.l+' '+'★'.repeat(it.l)+'☆'.repeat(3-it.l),'who')+`<main class="wrap">
  <p class="zh" style="margin:0 0 10px;text-align:center">Tap any word or sentence to hear it.</p>
  <div class="card"><h2>Useful phrases 常用搭配詞</h2><div class="tl">${it.w.map(w=>`<button data-a="say" data-v="${esc(w[0])}"><b>${esc(w[0])}</b><span>${PY(w[1])}</span></button>`).join('')}</div></div>
@@ -821,7 +849,7 @@ function vParent(){
  return `<div class="card" style="padding:16px"><h2>Weekly theme 本週主題</h2><div class="themeCard" style="margin-top:10px"><div class="themeCurrent"><span class="lab">CURRENT 目前主題</span><b>${esc(picked.th.i)} ${esc(picked.th.e)} ${esc(picked.th.z)}</b><p>目前選用 Level ${level} · ${level===1?'基礎練習':level===2?'中階練習':'進階練習'}</p></div>
  <div class="themeSelect"><label for="themePick">Theme 更換主題</label><select id="themePick">${THEMES.map((th,i)=>`<option value="${i}" ${i===pick?'selected':''}>${esc(th.i)} ${esc(th.e)} · ${esc(th.z)}</option>`).join('')}</select></div>
  <div class="themeSelect"><label>Level 選擇等級</label><div class="themeLevels">${[1,2,3].map(l=>`<button class="${l===level?'on':''}" data-a="themeLevel" data-v="${l}" ${l===level?'aria-pressed="true"':''}>${l}</button>`).join('')}</div></div>
- <div class="themeKids">${settings.kids.map(k=>`<div class="${T.done[k.id]?'done':''}">${T.done[k.id]?'✓':'○'} ${esc(k.name)}</div>`).join('')}</div>
+ <div class="themeKids">${settings.kids.map(k=>T.done[k.id]?`<button class="done" data-a="themeUndo" data-v="${esc(k.id)}">✓ ${esc(k.name)}<small>Tap to undo 點一下取消</small></button>`:`<div>○ ${esc(k.name)}</div>`).join('')}</div>
  <div class="themeStatus">${all?'Great job! Everyone is done. 大家都完成了。':'When everyone is done, the next theme starts tomorrow. 兩位都完成後，明天自動換主題。'}</div>
  <div class="themeActions"><button class="cancel" data-a="themeCancel">Cancel 取消</button><button class="save" data-a="themeApply">Apply 套用</button></div></div></div>`})()}
  <div class="card"><h2>Writing 寫作設定</h2>
@@ -972,7 +1000,7 @@ addEventListener('resize',fitA4);
 function render(){
  if(!ready){$('#app').innerHTML='<div class="load">Loading… 載入中</div>';return}
  if(st.view==='parent'&&!st.parent)st.view='pin';
- const v={pics:vPics,theme:vTheme,cards:vCards,past:vPast,pastOne:vPastOne,who:vWho,home:vHome,write:vWrite,pin:vPin,parent:vParent,edit:vEdit,week:vWeek}[st.view]||vWho;
+ const v={quiz:vQuiz,pics:vPics,theme:vTheme,cards:vCards,past:vPast,pastOne:vPastOne,who:vWho,home:vHome,write:vWrite,pin:vPin,parent:vParent,edit:vEdit,week:vWeek}[st.view]||vWho;
  document.body.classList.toggle('zhoff',zhOff());$('#app').innerHTML=v();window.scrollTo(0,0);zhStrip($('#app'));
  if(st.view==='write')updMeter();
  if(st.view==='week'){fitA4();const kid=kidBy(st.kid),mon=addDays(monday(today()),st.wk*7);genTC(kid,mon,weekBook(kid,mon))}
@@ -1465,13 +1493,14 @@ document.addEventListener('change',e=>{
  if(e.target.id==='ag'&&st.edit){const a=+e.target.value;st.edit.age=a;if(!st.edit.tL)st.edit.level=sugLevel(a);if(!st.edit.tM)st.edit.mode=sugMode(a);render()}
  if(e.target.id==='themePick'){st.themePick=e.target.value;render()}
 });
-document.addEventListener('keydown',e=>{if(st.view==='pin'&&!e.target.closest('input,textarea')){if(/^[0-9]$/.test(e.key)){pinKey(e.key);return}if(e.key==='Backspace'){pinKey('del');return}}if(e.key==='Escape'){if($('.botp2'))act('botClose');else if(st.rv)act('rvclose');else closeSheet()}if(e.key==='Enter'&&e.target.id==='pin')act('pin');if(e.key==='Enter'&&e.target.id==='botq'){e.preventDefault();act('botAsk')}if(e.key==='Enter'&&e.target.id==='botg'){e.preventDefault();act('botCheck')}if(e.key==='Enter'&&e.target.id==='cg'){e.preventDefault();act('cardCheck')}});
+document.addEventListener('keydown',e=>{if(st.view==='quiz'&&e.key==='Enter'){e.preventDefault();act(st.quiz&&st.quiz.res?'quizNext':'quizCheck');return}if(st.view==='pin'&&!e.target.closest('input,textarea')){if(/^[0-9]$/.test(e.key)){pinKey(e.key);return}if(e.key==='Backspace'){pinKey('del');return}}if(e.key==='Escape'){if($('.botp2'))act('botClose');else if(st.rv)act('rvclose');else closeSheet()}if(e.key==='Enter'&&e.target.id==='pin')act('pin');if(e.key==='Enter'&&e.target.id==='botq'){e.preventDefault();act('botAsk')}if(e.key==='Enter'&&e.target.id==='botg'){e.preventDefault();act('botCheck')}if(e.key==='Enter'&&e.target.id==='cg'){e.preventDefault();act('cardCheck')}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.dataset.a==='close'&&t.classList.contains('sheetbg')&&e.target!==t)return;if(t.dataset.a==='botBg'&&e.target!==t)return;act(t.dataset.a,t.dataset.v)});
 async function act(a,v){
  switch(a){
  case 'who':Object.assign(st,{view:'who',parent:false});render();break;
  case 'kid':{st.kid=v;st.sel=null;st.weekReadOnly=false;st.view='home';render();const k=kidBy(v);if(k&&!k.avatar)act('avpick');break}
  case 'home':st.view='home';render();break;
+ case 'quizBack':st.quiz=null;st.view='theme';render();break;
  case 'write':openWrite(v);break;
  case 'sheet':sheet(v);break;
  case 'close':closeSheet();break;
@@ -1565,6 +1594,11 @@ async function act(a,v){
  case 'thMenu':if(!st.parent)break;{st.thMenu=!st.thMenu;render();break}
  case 'thLevel':if(!st.parent)break;{const T=themeState(),it=thItem(T.cur);if(it.l<3){T.learned[T.cur]=T.learned[T.cur]||ymd(today());T.cur=it.t+'-'+(it.l+1);T.done={};T.doneOn=''}st.thMenu=false;await saveSettings();render();scrollTo(0,0);break}
  case 'thNew':if(!st.parent)break;{const T=themeState();if(T.doneOn)T.learned[T.cur]=T.doneOn;T.cur=thPick(T,'new');T.done={};T.doneOn='';st.thMenu=false;await saveSettings();render();scrollTo(0,0);break}
+ case 'quizStart':{const T=themeState();st.quiz=makeQuiz(thItem(T.cur));st.view='quiz';render();setTimeout(()=>{const i=$('#qin');if(i)i.focus()},50);break}
+ case 'quizCheck':{const Q=st.quiz,q=Q&&Q.list[Q.i],inp=$('#qin');if(!q||!inp)break;const a=inp.value.trim().toLowerCase().replace(/[^a-z']/g,'');if(!a){inp.focus();break}Q.last=inp.value.trim();if(a===q.ans){Q.res='ok';Q.ok++;Q.st[q.k]='ok'}else{Q.res='no';Q.st[q.k]='no';Q.list.push(q)}render();say(Q.res==='ok'?q.src:q.ans);break}
+ case 'quizNext':{const Q=st.quiz;Q.res=null;Q.i++;if(Q.i>=Q.list.length){const T=themeState();T.done[st.kid]=true;T.doneOn=settings.kids.length&&settings.kids.every(k=>T.done[k.id])?ymd(today()):'';await saveSettings()}render();setTimeout(()=>{const i=$('#qin');if(i)i.focus()},50);break}
+ case 'quizEnd':st.quiz=null;st.view='theme';render();break;
+ case 'themeUndo':{const T=themeState();T.done[v]=false;T.doneOn='';await saveSettings();render();toast('Undone. 已取消完成。');break}
  case 'themeDone':{const kidId=st.parent?v:st.kid;if(!kidBy(kidId))break;const T=themeState();T.done[kidId]=!T.done[kidId];T.doneOn=settings.kids.length&&settings.kids.every(k=>T.done[k.id])?ymd(today()):'';await saveSettings();render();break}
  case 'themeLevel':if(!st.parent)break;st.themeLevel=+v;render();break;
  case 'themeCancel':st.themePick=null;st.themeLevel=null;render();break;

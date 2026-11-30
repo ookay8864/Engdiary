@@ -1,6 +1,6 @@
 # 英文週記 Engdiary — 工作交接
 
-更新：2026-11-30 ｜ 目前版本：`v11-30f`（首頁最下方的小字）
+更新：2026-11-30 ｜ 目前版本：`v11-30h`（首頁最下方的小字）
 
 ---
 
@@ -35,6 +35,16 @@
 - **My Weekly Journal** → 點孩子名字直接看本週週記
 - Parent 家長專區 ›（要密碼）
 - 版本小字
+- 孩子頁下方分頁：Diary 寫日記 / Pictures 看圖 / Theme 本週主題（圖案下面先英文、再小字中文）
+
+**看圖寫作（Pictures）**
+- 不用選第 1 或第 2 張：只有一顆「Start writing 開始寫」，永遠是兩張連起來寫（pick `LR`）
+
+**本週主題（Theme）+ 小考**
+- 按「Take the quiz to finish」→ 6 題填空（3 片語 + 3 句子，隨機），孩子自己拼底線的字，有中文提示和 🔊
+- 右上角 6 個小圓點（灰=未考、藍圈=現在、綠勾=對、紅叉=錯）+「3 / 6」；第一輪後有錯的進入「Retry 1 / 2 再考」
+- 答錯：顯示答案並念出，排到最後再考；6 題全對才標完成。孩子不能自己取消完成
+- 家長專區本週主題：已完成的孩子名字可點「Tap to undo」取消；家長不能跳過小考
 
 **週記頁**
 - 右上角孩子頭像：2 個孩子時按一下**原地翻面**換人；3 個以上跳出選單；週次不變
@@ -86,17 +96,23 @@
 - `a4HTML()` + `pairsH()`：網頁版；`pdf(full)` 裡的 `items()` / `ih()`：PDF 版（helvetica 沒有 ✓，用線畫；逐句換頁並標 "(cont.)"）
 - 動作：`kidSw` / `kidTo`（換孩子）、`updWeek`（按兩下更新）、`pdfAsk` / `pdfGo`
 
+**主題小考**
+- `makeQuiz(it)`：從主題片語 `it.w`、句子 `it.s` 出題；`qPick()` 挑要挖空的字（略過 `QSTOP` 常見字和專有名詞；句子優先挑跟片語同字根的字，例如 passed）
+- `vQuiz()` 畫面；動作 `quizStart` / `quizCheck` / `quizNext` / `quizEnd` / `quizBack`；家長取消 `themeUndo`
+- 完成狀態存在 `settings.theme.done[kidId]`
+
 **中文**
 - `loadZh()` / `zhWalk()`：繁簡轉換（OpenCC）、拼音（pinyin-pro）
 - `zhOff()` / `zhStrip()`：關閉中文時把畫面上的中文字拿掉（render 後跑 + MutationObserver）
 - 新增按鍵時**英文和中文都要寫**，否則關閉中文後會變空白
 
 **畫面**
-- `vWho`（首頁）、`vHome`（孩子首頁）、`vWrite`、`vWeek`、`vParent`、`vEdit`；`render()` 統一畫
+- `vWho`（首頁）、`vHome`（孩子首頁）、`vWrite`、`vPics`、`vTheme`、`vQuiz`、`vWeek`、`vParent`、`vEdit`；分頁 `tabs()`；`render()` 統一畫
 
 ---
 
 ## 6. 待確認
+- 主題小考、看圖只剩一顆按鍵、分頁英文（v11-30h）：請家長在 iPhone 上實際走一次
 - 左右對照的 PDF 只用模擬測過頁數，請家長實際下載「只要週記」確認是否 ≤ 2 頁、左右有沒有對齊
 - 「Show Chinese」關閉後，請家長逐頁看還有沒有漏掉的中文或空白按鍵
 
@@ -112,4 +128,4 @@
 - 這裡沒有 DeepSeek 金鑰，也連不到網站；AI 效果和實際 PDF 要請家長在手機上試
 - **預覽方法**：複製 index.html，在最外層 `{ }` 區塊結尾插入 `window.__ev=c=>eval(c);`，用 playwright + `/usr/bin/google-chrome` 打開，塞假資料（`settings.kids`、`entries`）後呼叫 `act('kidweek','k1')` 等截圖
 - **模擬 PDF**：把 `window.jspdf` 換成假的 jsPDF（記錄 addPage / text），呼叫 `pdf(false)` / `pdf(true)` 看頁數
-- 每次改版把首頁版本小字（`v11-30f`）改掉，並更新本文件
+- 每次改版把首頁版本小字（`v11-30h`）改掉，並更新本文件
